@@ -1,35 +1,41 @@
 import type { Metadata } from "next";
-import { Space_Mono, JetBrains_Mono, Outfit } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import CursorEffect from "@/components/CursorEffect";
 import Nav from "@/components/Nav";
 import { LangProvider } from "@/context/LangContext";
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
+// `opsz` gives the display cut automatically at headline sizes.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "700"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
+const SITE_TITLE = "Lucas Rosa — build by rosa";
+const SITE_DESCRIPTION =
+  "Desenvolvedor front-end com foco em React e React Native. Constrói interfaces rápidas, acessíveis e com atenção ao detalhe — do mobile ao desktop.";
 
 export const metadata: Metadata = {
-  title: "Lucas Rosa — build by rosa",
-  description:
-    "Desenvolvedor front-end com foco em React e React Native. Constrói interfaces rápidas, acessíveis e com atenção ao detalhe — do mobile ao desktop.",
+  metadataBase: new URL("https://buildbyrosa.com"),
+  title: { default: SITE_TITLE, template: "%s | build by rosa" },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "build by rosa",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
@@ -38,17 +44,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${spaceMono.variable} ${jetbrainsMono.variable} ${outfit.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `(function(){var t=localStorage.getItem('theme');if(t==='light')document.documentElement.classList.add('light');else if(t==='dark')document.documentElement.classList.add('dark');})();` }} />
       </head>
       <body>
         <LangProvider>
-          <CursorEffect />
           <Nav />
           {children}
           <Analytics />

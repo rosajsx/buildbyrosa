@@ -35,11 +35,11 @@ export const liriaShop: Project = {
     { label: { pt: 'plataforma', en: 'platform' }, value: 'Tray' },
   ],
   live: 'https://www.liriashop.com.br/',
-  cover: '/projects/liria-shop/cover.png',
+  cover: '/projects/liria-shop/cover.webp',
   images: [
-    '/projects/liria-shop/screenshot-1.png',
-    '/projects/liria-shop/screenshot-2.png',
-    '/projects/liria-shop/screenshot-3.png',
-    '/projects/liria-shop/screenshot-4.png',
+    '/projects/liria-shop/screenshot-1.webp',
+    '/projects/liria-shop/screenshot-2.webp',
+    '/projects/liria-shop/screenshot-3.webp',
+    '/projects/liria-shop/screenshot-4.webp',
   ],
 }

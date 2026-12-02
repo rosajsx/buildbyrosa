@@ -11,28 +11,41 @@ const links = [
 
 export default function Contact() {
   return (
-    <div id="contact" className="contact-section">
-      <section>
-        <ScrollReveal><div className="section-label"><T k="section_contact" /></div></ScrollReveal>
-        <ScrollReveal>
-          <h2 className="contact-headline">
-            <TH k="contact_headline" />
-          </h2>
-        </ScrollReveal>
-        <ScrollReveal style={{ transitionDelay: '0.12s' }}>
-          <div className="contact-links">
-            {links.map(link => (
-              <a key={link.label} href={link.href} className="contact-link-item" target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
-                <span className="contact-link-label">{link.label}</span>
+    <section id="contact" className="section panel">
+      <ScrollReveal>
+        <div className="section-head label">
+          <T k="section_contact" />
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <h2 className="contact-headline">
+          <TH k="contact_headline" />
+        </h2>
+      </ScrollReveal>
+
+      <ScrollReveal style={{ transitionDelay: '0.12s' }}>
+        <div className="contact-links">
+          {links.map(link => {
+            const external = link.href.startsWith('http')
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                className="contact-link-item"
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+              >
+                <span className="label">{link.label}</span>
                 <span className="contact-link-value">
                   {link.value}
-                  <span className="contact-link-arrow">↗</span>
+                  <span className="contact-link-arrow" aria-hidden="true">↗</span>
                 </span>
               </a>
-            ))}
-          </div>
-        </ScrollReveal>
-      </section>
-    </div>
+            )
+          })}
+        </div>
+      </ScrollReveal>
+    </section>
   )
 }

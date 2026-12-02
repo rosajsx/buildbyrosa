@@ -1,6 +1,7 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect } from 'react'
+import { createLocalStore } from '@/lib/localStore'
 import { translations, Lang, TranslationKey } from '@/lib/translations'
 
 interface LangContextValue {
@@ -9,6 +10,10 @@ interface LangContextValue {
   t: (key: TranslationKey) => string
 }
 
+const isLang = (v: string | null): v is Lang => v !== null && Object.hasOwn(translations, v)
+const langStore = createLocalStore<Lang>('lang', 'pt', isLang)
+const HTML_LANG: Record<Lang, string> = { pt: 'pt-BR', en: 'en' }
+
 const LangContext = createContext<LangContextValue>({
   lang: 'pt',
   setLang: () => {},
@@ -16,17 +21,13 @@ const LangContext = createContext<LangContextValue>({
 })
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('pt')
+  const lang = langStore.useValue()
 
   useEffect(() => {
-    const stored = localStorage.getItem('lang') as Lang | null
-    if (stored && stored in translations) setLangState(stored)
-  }, [])
+    document.documentElement.lang = HTML_LANG[lang]
+  }, [lang])
 
-  const setLang = (l: Lang) => {
-    setLangState(l)
-    localStorage.setItem('lang', l)
-  }
+  const setLang = (l: Lang) => langStore.set(l)
 
   const t = (key: TranslationKey) => translations[lang][key]
 

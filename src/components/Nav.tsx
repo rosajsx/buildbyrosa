@@ -1,97 +1,109 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import LangToggle from './LangToggle'
 import T from './T'
+import { useLang } from '@/context/LangContext'
+import { createLocalStore } from '@/lib/localStore'
 
 type Theme = 'system' | 'light' | 'dark'
 const CYCLE: Theme[] = ['system', 'light', 'dark']
+const isTheme = (v: string | null): v is Theme => v === 'light' || v === 'dark'
+const themeStore = createLocalStore<Theme>('theme', 'system', isTheme)
 const ICONS: Record<Theme, string> = { system: '⊙', light: '☀︎', dark: '☽' }
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('system')
+  const theme = themeStore.useValue()
+  const { t } = useLang()
 
-  useEffect(() => {
-    const stored = localStorage.getItem('theme') as Theme | null
-    if (stored === 'light' || stored === 'dark') setTheme(stored)
-    else setTheme('system')
-  }, [])
-
-  const apply = (t: Theme) => {
+  const cycle = () => {
+    const next = CYCLE[(CYCLE.indexOf(theme) + 1) % CYCLE.length]
     const html = document.documentElement
     html.classList.remove('light', 'dark')
-    if (t === 'light') html.classList.add('light')
-    else if (t === 'dark') html.classList.add('dark')
-    if (t === 'system') localStorage.removeItem('theme')
-    else localStorage.setItem('theme', t)
-    setTheme(t)
+    if (next !== 'system') html.classList.add(next)
+    themeStore.set(next, next === 'system')
   }
-
-  const cycle = () => apply(CYCLE[(CYCLE.indexOf(theme) + 1) % CYCLE.length])
+  const label = `${t('theme_label')}: ${t(`theme_${theme}` as const)}`
 
   return (
-    <button className="lang-toggle" onClick={cycle} title={`Theme: ${theme}`}>
+    <button
+      type="button"
+      className="nav-toggle nav-toggle-icon"
+      onClick={cycle}
+      title={label}
+      aria-label={label}
+    >
       {ICONS[theme]}
     </button>
   )
 }
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
+  const { t } = useLang()
   const isProject = pathname.startsWith('/projects/')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [mobileOpen])
 
   const closeMobile = () => setMobileOpen(false)
 
   if (isProject) {
     return (
-      <nav className="scrolled">
-        <a href="/" className="nav-logo">~/build-by-rosa</a>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      <header className="site-nav">
+        <Link href="/" className="nav-logo">build by rosa</Link>
+        <div className="nav-end">
           <ThemeToggle />
           <LangToggle />
-          <a href="/" className="nav-back"><T k="nav_back" /></a>
+          <Link href="/" className="nav-link"><T k="nav_back" /></Link>
         </div>
-      </nav>
+      </header>
     )
   }
 
   return (
     <>
-      <div className={`mobile-menu${mobileOpen ? ' open' : ''}`}>
-        <span className="mobile-close" onClick={closeMobile}>[ close ]</span>
+      <header className="site-nav">
+        <Link href="/" className="nav-logo">build by rosa</Link>
+        <nav aria-label={t('nav_main')}>
+          <ul className="nav-links">
+            <li><a href="#about" className="nav-link"><T k="nav_about" /></a></li>
+            <li><a href="#projects" className="nav-link"><T k="nav_projects" /></a></li>
+            <li><a href="#experience" className="nav-link"><T k="nav_experience" /></a></li>
+            <li><a href="#stack" className="nav-link"><T k="nav_stack" /></a></li>
+          </ul>
+        </nav>
+        <div className="nav-end">
+          <ThemeToggle />
+          <LangToggle />
+          <a href="#contact" className="nav-link nav-cta"><T k="nav_contact" /></a>
+          <button
+            type="button"
+            className="nav-burger"
+            onClick={() => setMobileOpen(true)}
+            aria-label={t('nav_menu')}
+            aria-expanded={mobileOpen}
+          >
+            <span /><span />
+          </button>
+        </div>
+      </header>
+
+      <div className={`mobile-menu${mobileOpen ? ' open' : ''}`} aria-hidden={!mobileOpen}>
+        <button type="button" className="mobile-close label" onClick={closeMobile}>
+          <T k="nav_close" />
+        </button>
         <a href="#about" onClick={closeMobile}><T k="nav_about" /></a>
         <a href="#projects" onClick={closeMobile}><T k="nav_projects" /></a>
         <a href="#experience" onClick={closeMobile}><T k="nav_experience" /></a>
-        <a href="#stack" onClick={closeMobile}>stack</a>
+        <a href="#stack" onClick={closeMobile}><T k="nav_stack" /></a>
         <a href="#contact" onClick={closeMobile}><T k="nav_contact" /></a>
       </div>
-
-      <nav className={scrolled ? 'scrolled' : ''}>
-        <a href="/" className="nav-logo">~/build-by-rosa</a>
-        <ul className="nav-links">
-          <li><a href="#about"><T k="nav_about" /></a></li>
-          <li><a href="#projects"><T k="nav_projects" /></a></li>
-          <li><a href="#experience"><T k="nav_experience" /></a></li>
-          <li><a href="#stack">stack</a></li>
-        </ul>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <ThemeToggle />
-          <LangToggle />
-          <a href="#contact" className="nav-cta"><T k="nav_contact" /></a>
-        </div>
-        <div className="nav-burger" onClick={() => setMobileOpen(true)}>
-          <span /><span /><span />
-        </div>
-      </nav>
     </>
   )
 }

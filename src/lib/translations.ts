@@ -5,11 +5,25 @@ export const translations = {
     nav_experience: "experiência",
     nav_contact: "contato →",
     nav_back: "← voltar ao portfólio",
+    nav_close: "fechar",
+    nav_stack: "stack",
+    nav_menu: "Menu",
+    nav_main: "Principal",
+    theme_label: "Tema",
+    theme_system: "sistema",
+    theme_light: "claro",
+    theme_dark: "escuro",
+    hero_scroll: "rolar",
+    img_cover: "capa",
+    img_screenshot: "captura de tela",
 
     hero_desc:
       "Desenvolvedor fullstack especializado em Mobile & Web e entusiasta de IA — interfaces rápidas, acessíveis e centradas na experiência do usuário.",
     hero_cta_contact: "entre em contato",
     hero_cta_projects: "ver projetos",
+    hero_l1: "Ideias viram produto.",
+    hero_l2: "Mobile, web e IA,",
+    hero_l3: "por Lucas Rosa.",
 
     section_about: "00 / sobre",
     section_projects: "01 / projetos",
@@ -18,12 +32,11 @@ export const translations = {
     section_contact: "04 / contato",
 
     about_headline:
-      "Código que<br><em>importa,</em><br>experiência<br>que entrega.",
+      "Código que <em>importa,</em><br>experiência que <em>entrega.</em>",
     about_p1:
       "Sou Lucas Rosa, desenvolvedor fullstack especializado em Mobile & Web. Trabalho na interseção entre design e engenharia, construindo produtos digitais que funcionam bem e fazem sentido pra quem usa.",
     about_p2:
       "Sou entusiasta de IA e acompanho de perto como ela está mudando a forma de construir software. Isso se reflete no que entrego: interfaces acessíveis, bem pensadas e integradas com tecnologias modernas.",
-    about_p3: "",
     stat_years: "anos de exp.",
     stat_projects: "projetos",
 
@@ -47,12 +60,12 @@ export const translations = {
     exp4_desc:
       "Entreguei do zero um produto real em produção: sistema web que conecta demandas tecnológicas da instituição a soluções. Responsável por todo o frontend — da arquitetura à publicação. Minha primeira experiência com impacto direto num ambiente real. Stack: ReactJS, Firebase, JWT.",
 
-    stack_languages: "linguagens",
-    stack_frontend: "front-end web",
-    stack_backend: "back-end & apis",
-    stack_database: "banco de dados",
-    stack_publish: "publicação",
-    stack_ai: "ia & automação",
+    stack_languages: "Linguagens",
+    stack_frontend: "Front-end web",
+    stack_backend: "Back-end & APIs",
+    stack_database: "Banco de dados",
+    stack_publish: "Publicação",
+    stack_ai: "IA & automação",
 
     contact_headline: "Vamos construir<br>algo <em>juntos?</em>",
     contact_cta_live: "ver projeto ao vivo ↗",
@@ -65,6 +78,9 @@ export const translations = {
     proj_next_label: "próximo projeto",
     tech_label: "tecnologias",
     results_label: "resultados",
+    meta_year: "ano",
+    meta_role: "função",
+    meta_platform: "plataforma",
   },
   en: {
     nav_about: "about",
@@ -72,11 +88,25 @@ export const translations = {
     nav_experience: "experience",
     nav_contact: "contact →",
     nav_back: "← back to portfolio",
+    nav_close: "close",
+    nav_stack: "stack",
+    nav_menu: "Menu",
+    nav_main: "Main",
+    theme_label: "Theme",
+    theme_system: "system",
+    theme_light: "light",
+    theme_dark: "dark",
+    hero_scroll: "scroll",
+    img_cover: "cover",
+    img_screenshot: "screenshot",
 
     hero_desc:
       "Fullstack developer specialized in Mobile & Web and AI enthusiast — fast, accessible interfaces centered on user experience.",
     hero_cta_contact: "get in touch",
     hero_cta_projects: "view projects",
+    hero_l1: "Ideas become product.",
+    hero_l2: "Mobile, web and AI,",
+    hero_l3: "by Lucas Rosa.",
 
     section_about: "00 / about",
     section_projects: "01 / projects",
@@ -85,12 +115,11 @@ export const translations = {
     section_contact: "04 / contact",
 
     about_headline:
-      "Code that<br><em>matters,</em><br>experience<br>that delivers.",
+      "Code that <em>matters,</em><br>experience that <em>delivers.</em>",
     about_p1:
       "I'm Lucas Rosa, a fullstack developer specialized in Mobile & Web. I work at the intersection of design and engineering, building digital products that work well and make sense for the people who use them.",
     about_p2:
       "I'm an AI enthusiast and closely follow how it's changing the way software is built. This reflects in what I deliver: accessible, well-crafted interfaces integrated with modern technologies.",
-    about_p3: "",
     stat_years: "yrs experience",
     stat_projects: "projects",
 
@@ -114,12 +143,12 @@ export const translations = {
     exp4_desc:
       "Delivered a real product from scratch: a web system connecting the institution's tech demands to solutions, shipped to production. Owned the entire frontend — from architecture to deployment. My first experience with direct real-world impact. Stack: ReactJS, Firebase, JWT.",
 
-    stack_languages: "languages",
-    stack_frontend: "front-end web",
-    stack_backend: "back-end & apis",
-    stack_database: "databases",
-    stack_publish: "publishing",
-    stack_ai: "ai & automation",
+    stack_languages: "Languages",
+    stack_frontend: "Front-end web",
+    stack_backend: "Back-end & APIs",
+    stack_database: "Databases",
+    stack_publish: "Publishing",
+    stack_ai: "AI & automation",
 
     contact_headline: "Let's build<br>something <em>together?</em>",
     contact_cta_live: "view live project ↗",
@@ -132,6 +161,9 @@ export const translations = {
     proj_next_label: "next project",
     tech_label: "technologies",
     results_label: "results",
+    meta_year: "year",
+    meta_role: "role",
+    meta_platform: "platform",
   },
 } as const;
 
