@@ -1,0 +1,32 @@
+export const metadata = {
+  title: 'Post de exemplo',
+  description: 'Modelo para novos posts: mostra o que o blog renderiza e como os metadados funcionam.',
+  date: '2026-12-02',
+  tags: ['meta'],
+  draft: true,
+}
+
+Este post é um **rascunho** (`draft: true`): aparece em desenvolvimento e fica fora do build de produção. Copie a pasta, troque o nome e escreva.
+
+## Como publicar
+
+1. Crie `src/content/blog/<slug>/pt.mdx`.
+2. Exporte `metadata` com `title`, `description` e `date`.
+3. Opcional: adicione `en.mdx` na mesma pasta para a versão em inglês.
+
+## O que dá para usar
+
+Markdown comum, tabelas e listas de tarefas (GFM), além de [links externos](https://nextjs.org), [links internos](/blog) e componentes React.
+
+> Citações ficam assim.
+
+```tsx
+export function Hello({ name }: { name: string }) {
+  return <p>Olá, {name}</p>
+}
+```
+
+| Arquivo  | Obrigatório |
+| -------- | ----------- |
+| `pt.mdx` | sim         |
+| `en.mdx` | não         |
