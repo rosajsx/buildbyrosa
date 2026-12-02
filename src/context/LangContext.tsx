@@ -10,7 +10,7 @@ interface LangContextValue {
   t: (key: TranslationKey) => string
 }
 
-const isLang = (v: string | null): v is Lang => v !== null && v in translations
+const isLang = (v: string | null): v is Lang => v !== null && Object.hasOwn(translations, v)
 const langStore = createLocalStore<Lang>('lang', 'pt', isLang)
 const HTML_LANG: Record<Lang, string> = { pt: 'pt-BR', en: 'en' }
 
