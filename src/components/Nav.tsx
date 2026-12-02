@@ -44,7 +44,8 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
   const { t } = useLang()
-  const isProject = pathname.startsWith('/projects/')
+  const isHome = pathname === '/'
+  const isPost = pathname.startsWith('/blog/')
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
@@ -53,14 +54,17 @@ export default function Nav() {
 
   const closeMobile = () => setMobileOpen(false)
 
-  if (isProject) {
+  // Section anchors only exist on the home page; everywhere else gets a back link.
+  if (!isHome) {
     return (
       <header className="site-nav">
         <Link href="/" className="nav-logo">build by rosa</Link>
         <div className="nav-end">
           <ThemeToggle />
           <LangToggle />
-          <Link href="/" className="nav-link"><T k="nav_back" /></Link>
+          {isPost
+            ? <Link href="/blog" className="nav-link"><T k="nav_back_blog" /></Link>
+            : <Link href="/" className="nav-link"><T k="nav_back" /></Link>}
         </div>
       </header>
     )
@@ -76,6 +80,7 @@ export default function Nav() {
             <li><a href="#projects" className="nav-link"><T k="nav_projects" /></a></li>
             <li><a href="#experience" className="nav-link"><T k="nav_experience" /></a></li>
             <li><a href="#stack" className="nav-link"><T k="nav_stack" /></a></li>
+            <li><Link href="/blog" className="nav-link"><T k="nav_blog" /></Link></li>
           </ul>
         </nav>
         <div className="nav-end">
@@ -102,6 +107,7 @@ export default function Nav() {
         <a href="#projects" onClick={closeMobile}><T k="nav_projects" /></a>
         <a href="#experience" onClick={closeMobile}><T k="nav_experience" /></a>
         <a href="#stack" onClick={closeMobile}><T k="nav_stack" /></a>
+        <Link href="/blog" onClick={closeMobile}><T k="nav_blog" /></Link>
         <a href="#contact" onClick={closeMobile}><T k="nav_contact" /></a>
       </div>
     </>

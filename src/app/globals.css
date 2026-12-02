@@ -697,6 +697,115 @@ em { font-style: italic; }
 }
 .next-project:hover .next-arrow { transform: translateX(10px); }
 
+/* ── BLOG ───────────────────────────────────────── */
+.post-list-section { padding-top: 0; }
+.post-list { margin: 0; padding: 0; list-style: none; }
+.post-list li + li { border-top: 1px solid var(--line); }
+.post-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) auto;
+  align-items: baseline;
+  column-gap: var(--gutter);
+  padding: clamp(1.75rem, 3.5vw, 3rem) 0;
+}
+.post-list li:first-child .post-row { padding-top: 0; }
+.post-row time { color: var(--muted); }
+.post-row-title {
+  font-size: clamp(1.6rem, 3.4vw, 3.25rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.post-row-desc { max-width: 38em; margin-top: 0.9rem; color: var(--muted); line-height: 1.6; }
+.post-row-arrow {
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1;
+  transition: transform 0.5s var(--ease-out);
+}
+.post-row:hover .post-row-arrow { transform: translateX(10px); }
+.post-empty { color: var(--muted); }
+
+.post-meta { display: flex; flex-wrap: wrap; gap: 0.55rem 1.4rem; }
+.post-title {
+  max-width: 18em;
+  margin-top: 1.5rem;
+  font-size: clamp(2.4rem, 6.5vw, 6rem);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.post-body { padding: 0 var(--gutter) var(--section-y); }
+.post-body::before { content: ""; display: block; border-top: 1px solid var(--line); }
+.post-note { padding-top: 1.25rem; color: var(--muted); }
+.post-foot { padding-block: clamp(3rem, 6vw, 5rem); }
+
+/* Typography for MDX post bodies. */
+.prose {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose > * + * { margin-top: 1.4em; }
+.prose h2,
+.prose h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1.2; text-wrap: balance; }
+.prose h2 { margin-top: 2.4em; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.prose h3 { margin-top: 2em; font-size: 1.3rem; }
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prose a:hover { text-decoration-thickness: 2px; }
+.prose strong { font-weight: 600; }
+.prose ul,
+.prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: 0.5em; }
+.prose li::marker { color: var(--muted); }
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.4em;
+  border-left: 1px solid var(--accent);
+  font-size: 1.2rem;
+  font-weight: 300;
+  line-height: 1.55;
+}
+.prose hr { margin-block: 3em; border: 0; border-top: 1px solid var(--line); }
+.prose img { max-width: 100%; height: auto; }
+.prose code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  background: var(--panel-bg);
+  border-radius: 3px;
+}
+.prose pre {
+  padding: 1.25rem 1.4rem;
+  overflow-x: auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  line-height: 1.65;
+  tab-size: 2;
+}
+/* rehype-pretty-code emits both themes as custom properties per token. */
+.prose pre span[style] { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose th,
+.prose td { padding: 0.7em 1.2em 0.7em 0; border-bottom: 1px solid var(--line); text-align: left; }
+.prose th { font-weight: 500; color: var(--muted); }
+
 /* ── MOTION ─────────────────────────────────────── */
 .reveal {
   opacity: 0;
@@ -760,6 +869,9 @@ em { font-style: italic; }
   .contact-links { grid-template-columns: minmax(0, 1fr); }
 
   .footer-inner { flex-direction: column; align-items: flex-start; }
+
+  .post-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.9rem; }
+  .post-row time { grid-column: 1 / -1; }
 
   .pd-meta { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
   .pd-shots { grid-template-columns: minmax(0, 1fr); }
