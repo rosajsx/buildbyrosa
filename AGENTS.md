@@ -27,7 +27,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Revisão do Gemini
 
-- **Todo plano** é revisado pelo Gemini antes de ir para aprovação do Lucas. **Todo PR** é revisado pelo Gemini antes de ser aberto, e de novo se o diff mudar depois da revisão.
+- **Todo plano** é revisado pelo Gemini antes de ir para aprovação do Lucas.
+- **Todo PR** é revisado pelo Gemini antes de ser aberto. A revisão roda sobre o diff local da branch contra a base, então não depende de push; commit e push continuam exigindo o pedido do Lucas. Se o diff mudar depois da revisão, ele é revisado de novo.
 - O Gemini recebe o material completo (o plano inteiro; o diff inteiro mais o plano aprovado), não um resumo feito pelo planejador.
 - **Sempre o melhor modelo disponível.** Antes de cada revisão, consulte `listmodels` do `pal` e escolha o modelo mais capaz da geração mais nova; nunca um modelo Flash ou Lite. Não fixe um nome de modelo nestas regras: a lista muda. Diga qual modelo foi usado.
 - O parecer do Gemini é mostrado ao Lucas como veio, incluindo os pontos que o planejador decidiu não acatar e o motivo.
