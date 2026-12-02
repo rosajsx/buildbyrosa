@@ -1,0 +1,31 @@
+export const metadata = {
+  title: 'Example post',
+  description: 'Template for new posts: shows what the blog renders and how metadata works.',
+  date: '2026-12-02',
+  tags: ['meta'],
+}
+
+This post is a **draft** (`draft: true` in `pt.mdx`): it shows up in development and stays out of the production build. Copy the folder, rename it and write.
+
+## How to publish
+
+1. Create `src/content/blog/<slug>/pt.mdx`.
+2. Export `metadata` with `title`, `description` and `date`.
+3. Optional: add `en.mdx` to the same folder for the English version.
+
+## What you can use
+
+Regular Markdown, tables and task lists (GFM), plus [links](https://nextjs.org) and React components.
+
+> Quotes look like this.
+
+```tsx
+export function Hello({ name }: { name: string }) {
+  return <p>Hello, {name}</p>
+}
+```
+
+| File     | Required |
+| -------- | -------- |
+| `pt.mdx` | yes      |
+| `en.mdx` | no       |
