@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           padding: 72,
         }}
       >
-        <div style={{ display: 'flex', fontSize: 28, color: '#3fcf5f' }}>build by rosa</div>
+        <div style={{ display: 'flex', fontSize: 28, color: '#ff6fb1' }}>build by rosa</div>
         <div
           style={{
             display: 'flex',

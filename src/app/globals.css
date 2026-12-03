@@ -14,16 +14,16 @@
   --text: light-dark(#0c0d0c, #f5f5f2);
   --muted: light-dark(#585c58, #a3a7a1);
   --line: light-dark(rgb(12 13 12 / 0.18), rgb(245 245 242 / 0.18));
-  --accent: light-dark(oklch(47% 0.17 145), oklch(74% 0.2 145));
+  --accent: light-dark(oklch(50% 0.22 355), oklch(74% 0.19 355));
 
   /* "Panel" sections sit one step off the page background in each theme. */
   --panel-bg: light-dark(#e8e8e3, #141614);
 
   /* Hero headline gradient stops. */
   --hg-base: light-dark(#0c0d0c, #f5f5f2);
-  --hg-a: light-dark(oklch(36% 0.12 150), oklch(84% 0.17 145));
-  --hg-b: light-dark(oklch(52% 0.19 145), oklch(72% 0.21 145));
-  --hg-c: light-dark(oklch(42% 0.12 165), oklch(62% 0.14 165));
+  --hg-a: light-dark(oklch(38% 0.15 350), oklch(84% 0.13 350));
+  --hg-b: light-dark(oklch(55% 0.23 355), oklch(72% 0.21 355));
+  --hg-c: light-dark(oklch(44% 0.15 15), oklch(62% 0.16 15));
 
   --gutter: clamp(1.25rem, 3.5vw, 4.5rem);
   --head-y: clamp(1.25rem, 2.3vw, 2.4rem);
@@ -296,7 +296,7 @@ em { font-style: italic; }
   padding: var(--gutter);
   padding-bottom: clamp(2rem, 5vw, 4.5rem);
   overflow: hidden;
-  background: #060a07;
+  background: #0a0608;
   color: var(--paper);
   clip-path: circle(var(--hero-r, 0%) at 50% 50%);
   pointer-events: none;
@@ -308,10 +308,10 @@ em { font-style: italic; }
   position: absolute;
   inset: -25%;
   background:
-    radial-gradient(45% 55% at 22% 34%, oklch(58% 0.19 145) 0%, transparent 62%),
-    radial-gradient(40% 50% at 78% 66%, oklch(46% 0.12 165) 0%, transparent 60%),
-    radial-gradient(55% 65% at 62% 16%, oklch(32% 0.1 150) 0%, transparent 66%),
-    radial-gradient(50% 60% at 30% 82%, oklch(26% 0.07 155) 0%, transparent 64%);
+    radial-gradient(45% 55% at 22% 34%, oklch(58% 0.19 355) 0%, transparent 62%),
+    radial-gradient(40% 50% at 78% 66%, oklch(46% 0.12 15) 0%, transparent 60%),
+    radial-gradient(55% 65% at 62% 16%, oklch(32% 0.1 350) 0%, transparent 66%),
+    radial-gradient(50% 60% at 30% 82%, oklch(26% 0.07 345) 0%, transparent 64%);
   filter: blur(40px);
   animation: ember 26s ease-in-out infinite alternate;
 }

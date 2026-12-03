@@ -23,7 +23,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
           padding: 72,
         }}
       >
-        <div style={{ display: 'flex', fontSize: 28, color: '#3fcf5f' }}>build by rosa / blog</div>
+        <div style={{ display: 'flex', fontSize: 28, color: '#ff6fb1' }}>build by rosa / blog</div>
         <div
           style={{
             display: 'flex',
